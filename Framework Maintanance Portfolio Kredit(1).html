@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsep Maintenance Portfolio - Framework KPI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+        
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --secondary: #d97706;
+            --accent: #059669;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --bg-dark: #0f172a;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 0;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            color: var(--text-dark);
+        }
+
+        .nav-tab:hover {
+            background: var(--bg-light);
+            border-color: var(--primary-light);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            flex: 1;
+        }
+
+        .card-body {
+            color: var(--text-dark);
+        }
+
+        /* Principle Cards */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .principle-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .principle-card:hover {
+            transform: scale(1.05);
+        }
+
+        .principle-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .principle-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Indicator Cards */
+        .indicators-list {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .indicator-card {
+            background: var(--bg-light);
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-card:hover {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .indicator-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        .indicator-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: inline;
+        }
+
+        .indicator-desc {
+            margin-top: 10px;
+            color: var(--text-light);
+            padding-left: 50px;
+        }
+
+        /* Checkpoint Detail */
+        .checkpoint-detail {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid var(--border);
+        }
+
+        .checkpoint-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .checkpoint-section {
+            margin-bottom: 20px;
+        }
+
+        .checkpoint-section h4 {
+            color: var(--secondary);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkpoint-section h4::before {
+            content: "▸";
+            color: var(--secondary);
+        }
+
+        /* KPI Conversion Box */
+        .kpi-conversion {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .kpi-conversion h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kpi-conversion h3::before {
+            content: "📊";
+            font-size: 1.5rem;
+        }
+
+        .kpi-metrics {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .kpi-metric {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .kpi-metric:last-child {
+            border-bottom: none;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .data-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background: var(--bg-light);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 5px;
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .badge-success {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .badge-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* List Styles */
+        .custom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .custom-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .custom-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Alert Box */
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        /* Flow Diagram */
+        .flow-step {
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            position: relative;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 5px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .principles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .summary-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .summary-number {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Framework Maintenance Portfolio Kredit</h1>
+            <p class="subtitle">Kerangka Konsep & Implementasi KPI untuk Unit Bisnis dan Relationship Officer</p>
+        </header>
+
+        <!-- Navigation -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+            <button class="nav-tab" onclick="showSection('filosofi')">Filosofi & Prinsip</button>
+            <button class="nav-tab" onclick="showSection('indikator')">6 Indikator Utama</button>
+            <button class="nav-tab" onclick="showSection('checkpoint')">Checkpoint Detail</button>
+            <button class="nav-tab" onclick="showSection('kpi-sample')">Sample KPI (Kredit Pensiun)</button>
+            <button class="nav-tab" onclick="showSection('eskalasi')">Mekanisme Eskalasi</button>
+            <button class="nav-tab" onclick="showSection('handoff')">Hand-off Protocol</button>
+            <button class="nav-tab" onclick="showSection('konversi')">Konversi ke KPI</button>
+        </div>
+
+        <!-- OVERVIEW SECTION -->
+        <div id="overview" class="content-section active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📋</div>
+                    <h2 class="card-title">Overview Framework</h2>
+                </div>
+                <div class="card-body">
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px;">
+                        Framework <strong>Maintenance Portfolio Kredit</strong> adalah sistem pengelolaan portofolio yang terstruktur, 
+                        preventif, dan berbasis checkpoint untuk memastikan kesehatan kredit sejak disbursement hingga tutup loan.
+                    </p>
+
+                    <div class="summary-box">
+                        <h3>Key Highlights</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <div class="summary-number">6</div>
+                                <div class="summary-label">Indikator Utama Maintenance</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-number">4</div>
+                                <div class="summary-label">Prinsip Pengelolaan</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-number">3</div>
+                                <div class="summary-label">Level Akuntabilitas<br>(RO, Unit, SPV)</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-number">∞</div>
+                                <div class="summary-label">Checkpoint per Produk<br>(Disesuaikan)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Tujuan Utama:</strong><br>
+                        Mengubah setiap <strong>checkpoint maintenance</strong> menjadi <strong>indikator KPI</strong> yang terukur, 
+                        actionable, dan dapat digunakan untuk menilai kinerja Unit Bisnis dan RO dalam menjaga kualitas portofolio.
+                    </div>
+
+                    <h3 style="margin-top: 30px; color: var(--primary);">Struktur Framework</h3>
+                    <div class="flow-step">1. Filosofi & Prinsip Dasar</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">2. Identifikasi 6 Indikator Utama Maintenance</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">3. Breakdown Checkpoint per Indikator per Produk</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">4. Konversi Checkpoint → KPI (Output, Pelaporan, Target)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">5. Implementasi di Level RO & Unit Bisnis</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILOSOFI & PRINSIP SECTION -->
+        <div id="filosofi" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <h2 class="card-title">Filosofi Dasar</h2>
+                </div>
+                <div class="card-body">
+                    <p style="font-size: 1.05rem; margin-bottom: 20px;">
+                        Pengelolaan portofolio kredit yang berkualitas memerlukan pendekatan <strong>sistematis, terstruktur, dan preventif</strong> 
+                        dalam memelihara kesehatan kredit sejak disbursement hingga tutup loan. Fokus utama adalah memastikan setiap aspek pemeliharaan 
+                        kredit memiliki checkpoint yang jelas, terpantau, dan dapat dieksekusi oleh unit dengan berbagai keterbatasan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">⚡</div>
+                    <h2 class="card-title">4 Prinsip Utama</h2>
+                </div>
+                <div class="card-body">
+                    <div class="principles-grid">
+                        <div class="principle-card">
+                            <div class="principle-title">Preventive Over Reactive</div>
+                            <div class="principle-desc">
+                                Pendekatan antisipatif dengan early warning system, mendeteksi masalah sebelum menjadi besar
+                            </div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-title">Clear Checkpoint & Accountability</div>
+                            <div class="principle-desc">
+                                Setiap aktivitas maintenance memiliki PIC dan timeline yang jelas dan terukur
+                            </div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-title">Risk-Based Approach</div>
+                            <div class="principle-desc">
+                                Intensitas maintenance disesuaikan dengan profil risiko produk kredit
+                            </div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-title">Adaptable to Capacity</div>
+                            <div class="principle-desc">
+                                Dapat diterapkan di KC, KCP A, maupun KCP B sesuai dengan kapasitas masing-masing unit
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning" style="margin-top: 30px;">
+                        <strong>⚠️ Prinsip Tambahan: Continuous Monitoring</strong><br>
+                        Evaluasi berkala dan deteksi dini dilakukan secara konsisten untuk memastikan tidak ada celah dalam pemeliharaan portofolio.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 INDIKATOR UTAMA SECTION -->
+        <div id="indikator" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h2 class="card-title">6 Indikator Utama Maintenance Portofolio</h2>
+                </div>
+                <div class="card-body">
+                    <p style="margin-bottom: 25px;">
+                        Setiap indikator ini menjadi area fokus maintenance yang akan dipecah menjadi checkpoint-checkpoint spesifik 
+                        berdasarkan jenis produk kredit.
+                    </p>
+
+                    <div class="indicators-list">
+                        <div class="indicator-card">
+                            <span class="indicator-number">1</span>
+                            <h3 class="indicator-title">Kepastian Sumber Pembayaran</h3>
+                            <p class="indicator-desc">
+                                Memastikan sumber pembayaran (gaji pensiun/gaji aktif) tetap mengalir ke rekening debitur dan 
+                                dapat diakses untuk pembayaran angsuran.
+                            </p>
+                            <div style="margin-top: 10px; padding-left: 50px;">
+                                <span class="badge badge-primary">Kredit Pensiun</span>
+                                <span class="badge badge-primary">Kupeg</span>
+                                <span class="badge badge-primary">Hybrid PKS</span>
+                                <span class="badge badge-primary">Hybrid Non PKS</span>
+                            </div>
+                        </div>
+
+                        <div class="indicator-card">
+                            <span class="indicator-number">2</span>
+                            <h3 class="indicator-title">Mekanisme Pembayaran</h3>
+                            <p class="indicator-desc">
+                                Memastikan proses pembayaran (autodebit, rekap tagihan, pick-up, payroll) berjalan lancar dan sesuai ketentuan.
+                            </p>
+                            <div style="margin-top: 10px; padding-left: 50px;">
+                                <span class="badge badge-success">Autodebit</span>
+                                <span class="badge badge-success">Rekap Tagihan</span>
+                                <span class="badge badge-success">Pick-up</span>
+                                <span class="badge badge-success">Payroll</span>
+                            </div>
+                        </div>
+
+                        <div class="indicator-card">
+                            <span class="indicator-number">3</span>
+                            <h3 class="indicator-title">Proteksi Debitur</h3>
+                            <p class="indicator-desc">
+                                Memastikan flagging, blokir saldo terpasang dan berfungsi sesuai dengan seharusnya.
+                            </p>
+                            <div style="margin-top: 10px; padding-left: 50px;">
+                                <span class="badge badge-warning">Flagging Taspen/Asabri</span>
+                                <span class="badge badge-warning">Blokir Saldo</span>
+                            </div>
+                            <div class="alert alert-danger" style="margin-top: 15px; margin-left: 50px;">
+                                <strong>⚠️ Catatan Khusus Taspen (sejak April 2025):</strong><br>
+                                • Tidak dapat menambah pensiunan baru<br>
+                                • Akses flagging sangat terbatas<br>
+                                • <strong>Strategi Mitigasi:</strong> Maksimalkan proteksi existing, perketat monitoring, prepare backup plan
+                            </div>
+                        </div>
+
+                        <div class="indicator-card">
+                            <span class="indicator-number">4</span>
+                            <h3 class="indicator-title">Administrasi dan Dokumentasi</h3>
+                            <p class="indicator-desc">
+                                Memastikan dokumen jaminan, data profiling, dan administrasi kredit tertata dan mudah diakses.
+                            </p>
+                            <div style="margin-top: 10px; padding-left: 50px;">
+                                <span class="badge badge-primary">Dokumen Jaminan</span>
+                                <span class="badge badge-primary">Data Profiling</span>
+                                <span class="badge badge-primary">Kelengkapan Administrasi</span>
+                            </div>
+                        </div>
+
+                        <div class="indicator-card">
+                            <span class="indicator-number">5</span>
+                            <h3 class="indicator-title">Deteksi Dini dan Early Warning</h3>
+                            <p class="indicator-desc">
+                                Memantau indikator risiko dan mendeteksi potensi masalah sedini mungkin melalui monitoring aktif.
+                            </p>
+                            <div style="margin-top: 10px; padding-left: 50px;">
+                                <span class="badge badge-danger">Gaji Tidak Masuk</span>
+                                <span class="badge badge-danger">Saldo Tidak Cukup</span>
+                                <span class="badge badge-danger">Pattern Anomaly</span>
+                            </div>
+                        </div>
+
+                        <div class="indicator-card">
+                            <span class="indicator-number">6</span>
+                            <h3 class="indicator-title">Handling Transisi dan Event Khusus</h3>
+                            <p class="indicator-desc">
+                                Mengelola event kritis seperti transisi ke pensiun, perubahan status, atau kondisi khusus lainnya.
+                            </p>
+                            <div style="margin-top: 10px; padding-left: 50px;">
+                                <span class="badge badge-warning">Transisi Aktif → Pensiun</span>
+                                <span class="badge badge-warning">Perubahan Status Janda</span>
+                                <span class="badge badge-warning">Event Khusus Lainnya</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHECKPOINT DETAIL SECTION -->
+        <div id="checkpoint" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">✅</div>
+                    <h2 class="card-title">Kerangka Checkpoint Maintenance per Indikator</h2>
+                </div>
+                <div class="card-body">
+                    <p style="margin-bottom: 20px;">
+                        Setiap indikator dipecah menjadi checkpoint-checkpoint spesifik berdasarkan jenis produk. 
+                        Berikut adalah kerangka umum yang kemudian akan disesuaikan dengan karakteristik masing-masing produk.
+                    </p>
+
+                    <!-- Indikator 1: Kepastian Sumber Pembayaran -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            1. KEPASTIAN SUMBER PEMBAYARAN
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Untuk Kredit Pensiun (Sendiri & Janda)</h4>
+                            <ul class="custom-list">
+                                <li>Status kantor bayar gaji pensiun (harus di BWS)</li>
+                                <li>Monitoring rutin gaji masuk setiap bulan</li>
+                                <li>Deteksi penurunan gaji atau anomali</li>
+                                <li>Update status pernikahan (khusus janda - triwulanan)</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Untuk Kredit Pegawai & Hybrid PKS</h4>
+                            <ul class="custom-list">
+                                <li>Validasi status kepegawaian aktif</li>
+                                <li>Monitoring gaji masuk via PKS</li>
+                                <li>Deteksi perpindahan instansi</li>
+                                <li>Update status PKS</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Untuk Hybrid Non PKS & GP</h4>
+                            <ul class="custom-list">
+                                <li>Monitoring gaji manual/non-PKS</li>
+                                <li>Validasi rekening sumber pembayaran</li>
+                                <li>Tracking transisi ke pensiun</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 2: Mekanisme Pembayaran -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            2. MEKANISME PEMBAYARAN
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Untuk Kredit Pensiun, Hybrid Non PKS, Kupen Hybrid GP</h4>
+                            <ul class="custom-list">
+                                <li>Validasi autodebit terpasang dan aktif</li>
+                                <li>Monitoring eksekusi autodebit bulanan</li>
+                                <li>Penanganan failed autodebit</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Untuk Kupeg & Hybrid PKS (Rekap, Pick-up, Payroll)</h4>
+                            <ul class="custom-list">
+                                <li>Koordinasi rutin dengan instansi/bendahara</li>
+                                <li>Validasi rekap tagihan bulanan</li>
+                                <li>Eksekusi pick-up atau payroll deduction</li>
+                                <li>Rekonsiliasi pembayaran vs outstanding</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 3: Proteksi Debitur -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            3. PROTEKSI DEBITUR
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Flagging Taspen/Asabri</h4>
+                            <ul class="custom-list">
+                                <li>Validasi flagging terpasang (untuk portfolio existing)</li>
+                                <li>Monitoring status flagging (masa berlaku)</li>
+                                <li>Proses perpanjangan flagging (jika memungkinkan)</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Blokir Saldo</h4>
+                            <ul class="custom-list">
+                                <li>Validasi blokir saldo terpasang</li>
+                                <li>Monitoring kecukupan saldo</li>
+                                <li>Adjustment blokir saldo sesuai outstanding</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 4: Administrasi -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            4. ADMINISTRASI DAN DOKUMENTASI
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Checkpoint Administrasi</h4>
+                            <ul class="custom-list">
+                                <li>Kelengkapan dokumen jaminan (fisik & digital)</li>
+                                <li>Update profiling debitur (alamat, telepon, kontak darurat)</li>
+                                <li>Validasi data di sistem vs dokumen fisik</li>
+                                <li>Pengarsipan terstruktur dan mudah diakses</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 5: Early Warning -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            5. DETEKSI DINI DAN EARLY WARNING SYSTEM
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Indikator Early Warning</h4>
+                            <ul class="custom-list">
+                                <li>Gaji tidak masuk ≥ 1 bulan</li>
+                                <li>Saldo tidak mencukupi untuk autodebit</li>
+                                <li>Penurunan gaji signifikan (> 20%)</li>
+                                <li>Pattern pembayaran tidak normal</li>
+                                <li>Komunikasi debitur sulit dijangkau</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Mekanisme Deteksi</h4>
+                            <ul class="custom-list">
+                                <li>Daily monitoring oleh Staff Ops</li>
+                                <li>Weekly report ke RO</li>
+                                <li>Eskalasi immediate untuk indikator kritis</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 6: Transisi & Event -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            6. HANDLING TRANSISI DAN EVENT KHUSUS
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Transisi Masa Aktif ke Pensiun (Khusus Hybrid)</h4>
+                            <ul class="custom-list">
+                                <li>Identifikasi debitur mendekati usia pensiun (6 bulan sebelum MPP)</li>
+                                <li>Koordinasi proses mutasi kantor bayar ke Taspen/Asabri</li>
+                                <li>Monitoring proses SK pensiun</li>
+                                <li>Memastikan gaji pensiun pertama masuk ke BWS</li>
+                                <li>Update data debitur (status dari aktif → pensiun)</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Event Khusus Lainnya</h4>
+                            <ul class="custom-list">
+                                <li>Debitur meninggal dunia → koordinasi ahli waris</li>
+                                <li>Debitur sakit/tidak mampu → analisis kemampuan bayar</li>
+                                <li>Perpindahan instansi → validasi PKS baru</li>
+                                <li>Force majeure (bencana, dll) → koordinasi penanganan khusus</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAMPLE KPI KREDIT PENSIUN SECTION -->
+        <div id="kpi-sample" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <h2 class="card-title">Sample Implementasi KPI: Kredit Pensiun & Janda</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>💡 Contoh Nyata:</strong><br>
+                        Berikut adalah contoh bagaimana checkpoint Kredit Pensiun & Janda dikonversi menjadi KPI yang terukur 
+                        dan dilaporkan bulanan oleh RO dan Unit Bisnis ke Divisi Bisnis Pensiun.
+                    </div>
+
+                    <!-- KPI 1: Status Kantor Bayar -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            KPI 1: Status Kantor Bayar Kredit Pensiun & Janda
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Ketentuan</h4>
+                            <ul class="custom-list">
+                                <li>Kantor bayar gaji pensiun WAJIB di BWS</li>
+                                <li>Proses mutasi harus selesai maksimal 2 bulan sejak pengajuan</li>
+                                <li>Berlaku untuk fasilitas baru/take over (BUKAN rehab/top up)</li>
+                            </ul>
+                        </div>
+
+                        <div class="kpi-conversion">
+                            <h3>Konversi ke KPI</h3>
+                            <div class="kpi-metrics">
+                                <div class="kpi-metric"><strong>Target Level RO:</strong> 100% debitur kelolaan dengan gaji efektif di BWS</div>
+                                <div class="kpi-metric"><strong>Target Level Unit:</strong> ≥ 95% dari total portofolio</div>
+                                <div class="kpi-metric"><strong>Frekuensi Laporan:</strong> Bulanan (awal bulan)</div>
+                                <div class="kpi-metric"><strong>Output Laporan:</strong></div>
+                            </div>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Laporan</th>
+                                    <th>Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Loan</td>
+                                    <td>Jumlah keseluruhan fasilitas kredit</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Debitur</td>
+                                    <td>Jumlah unique debitur (1 debitur bisa punya 3 loan)</td>
+                                </tr>
+                                <tr>
+                                    <td>Debitur gaji sudah efektif di BWS</td>
+                                    <td>✅ Target utama</td>
+                                </tr>
+                                <tr>
+                                    <td>Debitur gaji belum efektif</td>
+                                    <td>Dirinci dengan breakdown:</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;• Dokumen mutasi sudah diajukan</td>
+                                    <td>Status: dalam proses</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;• Tidak dapat dipindahkan (fraud/kendala)</td>
+                                    <td>Root cause: wajib dijelaskan</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;• Channeling/bantuan potong</td>
+                                    <td>Skema khusus</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;• Belum diproses</td>
+                                    <td>⚠️ Prioritas tindak lanjut</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- KPI 2: Identifikasi Gaji per Loan -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            KPI 2: Identifikasi Gaji per Loan
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Ketentuan</h4>
+                            <ul class="custom-list">
+                                <li>Setiap loan wajib teridentifikasi Nomor Pensiun sebagai proxy gaji</li>
+                                <li>Total akumulasi angsuran tidak boleh > batas maksimum debitur</li>
+                                <li>Krusial karena sistem core banking belum fully support mapping gaji per loan</li>
+                            </ul>
+                        </div>
+
+                        <div class="kpi-conversion">
+                            <h3>Konversi ke KPI</h3>
+                            <div class="kpi-metrics">
+                                <div class="kpi-metric"><strong>Target:</strong> 100% loan teridentifikasi Nomor Pensiun</div>
+                                <div class="kpi-metric"><strong>Frekuensi:</strong> Bulanan</div>
+                                <div class="kpi-metric"><strong>Output Laporan:</strong></div>
+                            </div>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Kategori</th>
+                                    <th>Target</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Loan teridentifikasi Nomor Pensiun</td>
+                                    <td>100%</td>
+                                </tr>
+                                <tr>
+                                    <td>Loan belum teridentifikasi</td>
+                                    <td>0% (immediate action required)</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="background: var(--bg-light); font-weight: 600;">Breakdown berdasarkan rasio angsuran:</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;• Total angsuran > 95% gaji</td>
+                                    <td>🔴 High risk - perlu monitoring ketat</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;• Total angsuran 70%-95% gaji</td>
+                                    <td>🟡 Medium risk - normal monitoring</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;&nbsp;• Total angsuran < 70% gaji</td>
+                                    <td>🟢 Low risk - standar monitoring</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- KPI 3: Monitoring Gaji Masuk -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            KPI 3: Monitoring Gaji Masuk
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Risiko yang Dimitigasi</h4>
+                            <ul class="custom-list">
+                                <li>Gaji dipindahkan ke bank lain (meski kredit masih jalan)</li>
+                                <li>Gaji dihentikan (debitur meninggal)</li>
+                                <li>Rekening pasif (gaji tidak ditarik 3 bulan berturut-turut)</li>
+                            </ul>
+                        </div>
+
+                        <div class="kpi-conversion">
+                            <h3>Konversi ke KPI</h3>
+                            <div class="kpi-metrics">
+                                <div class="kpi-metric"><strong>Scope:</strong> Hanya loan dengan gaji sudah efektif di BWS</div>
+                                <div class="kpi-metric"><strong>Target:</strong> 100% gaji masuk setiap bulan</div>
+                                <div class="kpi-metric"><strong>Frekuensi:</strong> Bulanan (komparasi bulan berjalan vs bulan lalu)</div>
+                            </div>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Metrik</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Loan gaji efektif</td>
+                                    <td>Baseline monitoring</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Debitur gaji efektif</td>
+                                    <td>Unique count</td>
+                                </tr>
+                                <tr>
+                                    <td>Debitur gaji masih masuk bulan ini</td>
+                                    <td>✅ Sehat</td>
+                                </tr>
+                                <tr>
+                                    <td>Debitur gaji TIDAK masuk bulan ini</td>
+                                    <td>🔴 WAJIB analisis root cause + action plan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="alert alert-danger" style="margin-top: 15px;">
+                            <strong>⚠️ Mandatory untuk gaji tidak masuk:</strong><br>
+                            • Root cause analysis (mengapa gaji tidak masuk?)<br>
+                            • Action plan konkret<br>
+                            • Timeline penyelesaian<br>
+                            • Resume actionable untuk Divisi Bisnis Pensiun
+                        </div>
+                    </div>
+
+                    <!-- KPI 4: Deteksi Penurunan Gaji -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            KPI 4: Deteksi Penurunan Gaji
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Fokus Monitoring</h4>
+                            <p>Gaji masih masuk, tetapi nominal turun dibandingkan bulan sebelumnya.</p>
+                        </div>
+
+                        <div class="kpi-conversion">
+                            <h3>Konversi ke KPI</h3>
+                            <div class="kpi-metrics">
+                                <div class="kpi-metric"><strong>Target:</strong> 0% debitur dengan gaji menurun</div>
+                                <div class="kpi-metric"><strong>Frekuensi:</strong> Bulanan</div>
+                                <div class="kpi-metric"><strong>Threshold Alert:</strong> Penurunan > 5% dari bulan lalu</div>
+                            </div>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Kategori Analisis</th>
+                                    <th>Status Risiko</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Debitur gaji menurun + angsuran < gaji</td>
+                                    <td>🟡 Medium risk - monitoring ketat</td>
+                                </tr>
+                                <tr>
+                                    <td>Debitur gaji menurun + angsuran ≥ gaji</td>
+                                    <td>🔴 High risk - immediate action</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="alert alert-warning" style="margin-top: 15px;">
+                            <strong>Wajib dilaporkan:</strong><br>
+                            • Root cause penurunan gaji<br>
+                            • Action plan mitigasi<br>
+                            • Resume actionable
+                        </div>
+                    </div>
+
+                    <!-- KPI 5: Status Pernikahan Janda -->
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            KPI 5: Status Pernikahan (Khusus Janda)
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Latar Belakang</h4>
+                            <p>
+                                Jika debitur janda menikah kembali → gaji pensiun dihentikan (kecuali janda lagi di kemudian hari).
+                                Monitoring proaktif diperlukan untuk antisipasi.
+                            </p>
+                        </div>
+
+                        <div class="kpi-conversion">
+                            <h3>Konversi ke KPI</h3>
+                            <div class="kpi-metrics">
+                                <div class="kpi-metric"><strong>Target:</strong> 100% debitur janda terkonfirmasi masih berstatus janda</div>
+                                <div class="kpi-metric"><strong>Frekuensi:</strong> Triwulanan (setiap 3 bulan)</div>
+                                <div class="kpi-metric"><strong>Metode:</strong> Konfirmasi langsung/survei</div>
+                            </div>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Metrik</th>
+                                    <th>Target</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Loan Kredit Pensiun Janda</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Debitur Janda</td>
+                                    <td>Unique count</td>
+                                </tr>
+                                <tr>
+                                    <td>Debitur terkonfirmasi masih janda</td>
+                                    <td>100%</td>
+                                </tr>
+                                <tr>
+                                    <td>Debitur terkonfirmasi menikah lagi</td>
+                                    <td>🔴 Immediate action (gaji akan stop)</td>
+                                </tr>
+                                <tr>
+                                    <td>Debitur belum ada update status</td>
+                                    <td>⚠️ Follow up dalam 1 bulan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEKANISME ESKALASI SECTION -->
+        <div id="eskalasi" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🚨</div>
+                    <h2 class="card-title">Mekanisme Koordinasi dan Eskalasi</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <strong>🔴 Prinsip Utama:</strong><br>
+                        Setiap eskalasi yang masuk ke SPV/Pimpinan WAJIB terinventarisasi dalam <strong>Register Eskalasi & Monitoring</strong>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 30px;">Format Register Eskalasi</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tanggal Report</strong></td>
+                                <td>Kapan masalah dilaporkan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nomor Loan</strong></td>
+                                <td>Nomor pinjaman debitur</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kategori Masalah</strong></td>
+                                <td>Sesuai checkpoint yang terpicu (contoh: Gaji Tidak Masuk, Flagging Expired, dll)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Root Cause</strong></td>
+                                <td>Penyebab masalah (WAJIB diisi hasil investigasi)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PIC Lapor</strong></td>
+                                <td>Siapa yang melaporkan (Staff Ops/RO)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Action Plan</strong></td>
+                                <td>Rencana tindakan konkret</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Target Selesai</strong></td>
+                                <td>Deadline penyelesaian</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Status</strong></td>
+                                <td>On Progress / Pending / Escalate / Resolved</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tanggal Selesai</strong></td>
+                                <td>Kapan masalah selesai (actual)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Keterangan</strong></td>
+                                <td>Update progress berkala</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 style="color: var(--primary); margin-top: 30px;">Frekuensi & Penanggung Jawab</h3>
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-section">
+                            <h4>Frekuensi Report</h4>
+                            <ul class="custom-list">
+                                <li>Harian: untuk issue kritis (gaji tidak masuk, autodebit gagal, dll)</li>
+                                <li>Mingguan: untuk issue medium priority</li>
+                                <li>Bulanan: summary agregat untuk KPI reporting</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Penanggung Jawab</h4>
+                            <ul class="custom-list">
+                                <li><strong>KC:</strong> Kabag Kredit / Kabag Ops</li>
+                                <li><strong>KCP A:</strong> PCP / Kabag Ops</li>
+                                <li><strong>KCP B:</strong> PCP</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Review Register</h4>
+                            <ul class="custom-list">
+                                <li><strong>Weekly Review:</strong> SPV/Pimpinan review semua eskalasi</li>
+                                <li><strong>Monthly Report:</strong> Summary eskalasi per kategori ke HO</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--danger); margin-top: 30px;">⚠️ Konsekuensi Jika Eskalasi Tidak Ditindaklanjuti</h3>
+                    
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-section">
+                            <h4>Impact Operasional</h4>
+                            <ul class="custom-list">
+                                <li>Masalah berlarut dan membesar (dari kol 1 → kol 2+)</li>
+                                <li>Portfolio quality memburuk</li>
+                                <li>Kehilangan kontrol portofolio</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Impact Administratif & Audit</h4>
+                            <ul class="custom-list">
+                                <li>Data tidak lengkap dan tidak akurat</li>
+                                <li><strong>Audit Finding:</strong> Eskalasi tidak terinventarisasi</li>
+                                <li><strong>Audit Finding:</strong> Masalah tidak ada follow-up</li>
+                                <li><strong>Audit Finding:</strong> Tidak ada dokumentasi penanganan</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Impact Reputasi Unit Bisnis</h4>
+                            <ul class="custom-list">
+                                <li>Dinilai kurang baik dalam pengelolaan portofolio</li>
+                                <li>Tidak memiliki sistem monitoring yang baik</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>Impact ke Individu</h4>
+                            <p><strong>SPV/Pimpinan Unit:</strong></p>
+                            <ul class="custom-list">
+                                <li>Dinilai lemah dalam supervisi dan koordinasi</li>
+                                <li>Berpotensi mendapat sanksi atau teguran</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>Staff Ops / RO:</strong></p>
+                            <ul class="custom-list">
+                                <li>Kehilangan motivasi untuk proaktif deteksi masalah</li>
+                                <li>"Untuk apa lapor kalau tidak ada tindak lanjut?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HAND-OFF PROTOCOL SECTION -->
+        <div id="handoff" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🔄</div>
+                    <h2 class="card-title">Hand-off Protocol: Portfolio Performing ke LM</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Batasan Tanggung Jawab:</strong><br>
+                        Framework maintenance ini mengatur portfolio dengan <strong>kolektibilitas 1 (performing)</strong>.<br>
+                        Ketika debitur masuk kol ≥ 2 atau ada masalah struktural → pengelolaan berpindah ke <strong>LM (Loan Monitoring)</strong>.
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 30px;">Kondisi Hand-off</h3>
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-section">
+                            <h4>Kapan Hand-off Terjadi?</h4>
+                            <ul class="custom-list">
+                                <li>Debitur masuk kolektibilitas 2 atau lebih buruk</li>
+                                <li>Masih kol 1 tetapi ada masalah struktural:
+                                    <ul style="list-style: disc; margin-left: 30px; margin-top: 10px;">
+                                        <li>Indikasi fraud</li>
+                                        <li>Gaji hilang permanen</li>
+                                        <li>Debitur tidak kooperatif</li>
+                                        <li>Masalah lain yang memerlukan penanganan khusus</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 30px;">Proses Hand-off</h3>
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            Dokumen yang Harus Diserahkan RO/Staff Ops ke LM
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>1. Loan Information Package</h4>
+                            <ul class="custom-list">
+                                <li>Data lengkap loan (loan number, outstanding, tenor, angsuran)</li>
+                                <li>Profiling debitur lengkap (alamat valid, telepon, kontak kerabat)</li>
+                                <li>Data instansi/dana pensiun</li>
+                                <li>Status PKS, flagging, blokir saldo</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>2. Historical Problem Analysis</h4>
+                            <ul class="custom-list">
+                                <li><strong>Root Cause Analysis:</strong> Mengapa debitur jadi bermasalah?
+                                    <ul style="list-style: disc; margin-left: 30px; margin-top: 10px;">
+                                        <li>Gaji tidak masuk → sejak kapan? sudah koordinasi dengan siapa?</li>
+                                        <li>Pindah instansi → ke mana? apakah PKS?</li>
+                                        <li>Saldo tidak cukup → kenapa?</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Timeline Kejadian:</strong> Kapan mulai bermasalah, kronologi lengkap</li>
+                                <li><strong>Communication Log:</strong> Sudah kontak debitur berapa kali? Respon seperti apa?</li>
+                            </ul>
+                        </div>
+
+                        <div class="checkpoint-section">
+                            <h4>3. Action Taken</h4>
+                            <ul class="custom-list">
+                                <li>Apa saja yang sudah dilakukan untuk mengatasi masalah?</li>
+                                <li>Siapa saja yang sudah dihubungi? (debitur, kerabat, instansi, Taspen, dll)</li>
+                                <li>Hasil dari action tersebut?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 30px;">Peran RO/Staff Ops Setelah Hand-off</h3>
+                    <div class="alert alert-info">
+                        <strong>Prinsip:</strong> LM adalah leader, RO/Staff Ops adalah supporting crew
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Aspek</th>
+                                <th>Peran RO/Staff Ops</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Koordinasi Debitur</strong></td>
+                                <td>Membantu LM dalam komunikasi dengan debitur (karena sudah kenal)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Koordinasi Instansi</strong></td>
+                                <td>Memfasilitasi LM untuk akses ke instansi/bendahara</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Informasi Lokal</strong></td>
+                                <td>Memberikan insight kondisi lokal yang mungkin tidak diketahui LM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Eksekusi Lapangan</strong></td>
+                                <td>Jika LM memerlukan, RO/Staff Ops dapat membantu visit/survey</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PIC Utama</strong></td>
+                                <td>❌ BUKAN lagi RO/Staff Ops → ✅ LM (Dept Credit Support)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- KONVERSI KE KPI SECTION -->
+        <div id="konversi" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <h2 class="card-title">Roadmap: Konversi Checkpoint ke Indikator KPI</h2>
+                </div>
+                <div class="card-body">
+                    <p style="font-size: 1.1rem; margin-bottom: 25px;">
+                        Berikut adalah langkah sistematis untuk mengkonversi setiap checkpoint maintenance menjadi 
+                        indikator KPI yang terukur untuk RO dan Unit Bisnis.
+                    </p>
+
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            Tahap 1: Identifikasi Checkpoint per Produk
+                        </div>
+                        <p>Untuk setiap produk kredit, breakdown checkpoint berdasarkan 6 indikator utama:</p>
+                        <ul class="custom-list">
+                            <li>Kredit Pensiun & Janda → 5 checkpoint (sudah dicontohkan di Sample KPI)</li>
+                            <li>Kredit Pegawai (Kupeg) → Checkpoint sesuai karakteristik</li>
+                            <li>Hybrid PKS → Checkpoint gabungan aktif-pensiun</li>
+                            <li>Hybrid Non PKS → Checkpoint non-PKS dengan monitoring lebih ketat</li>
+                            <li>GP (Gaji Pegawai) → Checkpoint spesifik</li>
+                        </ul>
+                    </div>
+
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            Tahap 2: Definisikan Metrik KPI
+                        </div>
+                        <p>Untuk setiap checkpoint, tentukan:</p>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Elemen KPI</th>
+                                    <th>Contoh (Kredit Pensiun)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Target Angka</strong></td>
+                                    <td>100% gaji efektif di BWS</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Frekuensi Monitoring</strong></td>
+                                    <td>Bulanan / Triwulanan</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Output Laporan</strong></td>
+                                    <td>Total loan, breakdown kondisi, root cause, action plan</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>PIC</strong></td>
+                                    <td>RO (eksekusi), Unit Bisnis (agregat)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Konsekuensi Below Target</strong></td>
+                                    <td>Teguran, remedial plan, impact ke penilaian kinerja</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            Tahap 3: Design Template Pelaporan
+                        </div>
+                        <p>Template harus:</p>
+                        <ul class="custom-list">
+                            <li><strong>Ringkas & Actionable:</strong> Langsung bisa dipakai untuk decision making</li>
+                            <li><strong>Summary Format:</strong> Tidak perlu detail per debitur, cukup agregat</li>
+                            <li><strong>Include Root Cause:</strong> Setiap anomali wajib ada analisis</li>
+                            <li><strong>Include Action Plan:</strong> Apa yang akan dilakukan untuk perbaikan</li>
+                        </ul>
+
+                        <div class="code-block">
+Contoh Template Laporan:
+
+LAPORAN BULANAN: STATUS KANTOR BAYAR KREDIT PENSIUN
+Periode: [Bulan-Tahun]
+Unit Bisnis: [Nama Unit]
+
+A. SUMMARY
+   - Total Loan             : XXX
+   - Total Debitur          : XXX
+   - Gaji Efektif di BWS    : XXX (XX%)
+   - Gaji Belum Efektif     : XXX (XX%)
+
+B. BREAKDOWN GAJI BELUM EFEKTIF
+   1. Dokumen Mutasi Diajukan    : XXX
+   2. Tidak Dapat Dipindahkan    : XXX
+   3. Channeling/Bantuan Potong  : XXX
+   4. Belum Diproses             : XXX
+
+C. ROOT CAUSE UTAMA
+   [Penjelasan singkat penyebab terbanyak]
+
+D. ACTION PLAN
+   [Langkah konkret yang akan diambil]
+
+E. TARGET BULAN DEPAN
+   [Target pencapaian bulan berikutnya]
+                        </div>
+                    </div>
+
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            Tahap 4: Integrasikan ke Sistem Penilaian
+                        </div>
+                        <p>KPI maintenance masuk ke dalam:</p>
+                        <ul class="custom-list">
+                            <li><strong>Penilaian Kinerja RO:</strong> Bobot XX% dari total kinerja</li>
+                            <li><strong>Penilaian Kinerja Unit Bisnis:</strong> Bobot XX% dari scorecard unit</li>
+                            <li><strong>Dashboard Monitoring:</strong> Real-time tracking untuk SPV/Pimpinan</li>
+                        </ul>
+
+                        <table class="data-table" style="margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>Level</th>
+                                    <th>Bobot KPI Maintenance</th>
+                                    <th>Komponen Penilaian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>RO</strong></td>
+                                    <td>20-30%</td>
+                                    <td>Portfolio quality, checkpoint compliance, eskalasi resolution time</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Unit Bisnis</strong></td>
+                                    <td>15-25%</td>
+                                    <td>Agregat portfolio quality, KPI achievement rate, audit compliance</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="checkpoint-detail">
+                        <div class="checkpoint-header">
+                            Tahap 5: Implementasi & Monitoring
+                        </div>
+                        <div class="flow-step">Sosialisasi Framework ke seluruh Unit Bisnis</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">Training RO & Staff Ops tentang checkpoint dan pelaporan</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">Soft Launch (1-2 bulan trial period)</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">Review & Refinement berdasarkan feedback</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">Full Implementation dengan KPI aktif</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">Continuous Improvement & Monitoring</div>
+                    </div>
+
+                    <div class="summary-box" style="margin-top: 30px;">
+                        <h3>🎯 Key Success Factors</h3>
+                        <ul class="custom-list" style="color: white;">
+                            <li><strong>Simplicity:</strong> Jangan terlalu kompleks, fokus pada yang paling impactful</li>
+                            <li><strong>Actionable:</strong> Setiap metrik harus mengarah pada action konkret</li>
+                            <li><strong>Technology Support:</strong> Automasi data collection untuk efisiensi</li>
+                            <li><strong>Leadership Buy-in:</strong> Dukungan penuh dari SPV/Pimpinan</li>
+                            <li><strong>Continuous Learning:</strong> Review berkala dan improvement based on experience</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
